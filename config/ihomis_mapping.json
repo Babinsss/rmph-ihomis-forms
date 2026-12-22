@@ -1,0 +1,43 @@
+{
+  "sex_map": {
+    "M": "MALE",
+    "F": "FEMALE",
+    "MALE": "MALE",
+    "FEMALE": "FEMALE"
+  },
+  "civil_status_map": {
+    "C": "CHILD",
+    "S": "SINGLE",
+    "M": "MARRIED",
+    "W": "WIDOW",
+    "D": "DIVORCE",
+    "X": "SEPARATED",
+    "CHILD": "CHILD",
+    "SINGLE": "SINGLE",
+    "MARRIED": "MARRIED",
+    "WIDOW": "WIDOW",
+    "WIDOWED": "WIDOW",
+    "DIVORCE": "DIVORCE",
+    "DIVORCED": "DIVORCE"
+  },
+  "nationality_map": {
+    "FILIP": "FILIPINO",
+    "AMERI": "AMERICAN",
+    "ENGLS": "ENGLISH",
+    "BRITS": "BRITISH",
+    "CHINE": "CHINESE",
+    "FRNCH": "FRENCH",
+    "SPANI": "SPANISH",
+    "CANAD": "CANADIAN",
+    "JAPAN": "JAPANESE",
+    "GERMN": "GERMAN",
+    "BANGD": "BANGLADESHI",
+    "UNKNO": ""
+  },
+  "child_age_threshold_years": 18,
+  "auto_child_civil_status_if_single_minor": true,
+  "queries": {
+    "patient_by_hpercode": "SELECT p.hpercode AS hospital_number, p.patlast AS last_name, p.patfirst AS first_name, p.patmiddle AS middle_name, p.patsuffix AS suffix, p.patsex AS sex_code, DATE_FORMAT(p.patbdate, '%Y-%m-%d') AS birth_date, p.patbplace AS birth_place, p.patcstat AS civil_status_code, p.natcode AS nationality_code, COALESCE(NULLIF(TRIM(r.reldesc), ''), NULLIF(TRIM(p.relcode), '')) AS religion, p.splast AS spouse_last, p.spfirst AS spouse_first, p.spmid AS spouse_middle, p.fatlast AS father_last, p.fatfirst AS father_first, p.fatmid AS father_middle, p.fataddr AS father_address, p.motlast AS mother_last, p.motfirst AS mother_first, p.motmid AS mother_middle, p.motaddr AS mother_address, TRIM(a.patstr) AS address_street, TRIM(b.bgyname) AS address_barangay, TRIM(c.ctyname) AS address_city, TRIM(pr.provname) AS address_province, TRIM(CONCAT_WS(', ', NULLIF(TRIM(a.patstr), ''), NULLIF(TRIM(b.bgyname), ''), NULLIF(TRIM(c.ctyname), ''), NULLIF(TRIM(pr.provname), ''))) AS permanent_address FROM hperson p LEFT JOIN hreligion r ON r.relcode = p.relcode LEFT JOIN haddr a ON a.hpercode = p.hpercode AND a.addstat = 'A' LEFT JOIN hbrgy b ON b.bgycode = a.brg LEFT JOIN hcity c ON c.ctycode = a.ctycode LEFT JOIN hprov pr ON pr.provcode = a.provcode WHERE p.hpercode IN (?, ?) ORDER BY a.haddrdte DESC LIMIT 1",
+    "latest_admission_ward": "SELECT NULLIF(TRIM(a.casenum), '') AS case_number, COALESCE(NULLIF(TRIM(w.wardname), ''), NULLIF(TRIM(pr.wardcode), ''), NULLIF(TRIM(r.rmname), '')) AS ward_name, NULLIF(TRIM(r.rmname), '') AS room_name, pr.wardcode AS ward_code, a.admstat AS adm_status FROM hadmlog a LEFT JOIN hpatroom pr ON pr.enccode = a.enccode LEFT JOIN hward w ON w.wardcode = pr.wardcode LEFT JOIN hroom r ON r.rmintkey = pr.rmintkey WHERE a.hpercode IN (?, ?) ORDER BY (a.admstat = 'A') DESC, a.admdate DESC, pr.hprdate DESC LIMIT 1"
+  }
+}

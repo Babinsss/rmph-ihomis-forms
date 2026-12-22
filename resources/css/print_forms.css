@@ -1,0 +1,1164 @@
+/* Print-accurate RMPH official form sheets (US Letter 8.5in x 11in) */
+.form-sheet {
+  width: 8.5in;
+  min-height: 11in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: #000000;
+  padding: 0.4in 0.48in;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 10.5pt;
+  line-height: 1.32;
+}
+
+.form-sheet.hidden-tab {
+  display: none;
+}
+
+/* Header Grid */
+.rmph-header {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 7px;
+}
+
+.rmph-header td {
+  border: 1.2px solid #000;
+  padding: 3px 6px;
+  vertical-align: middle;
+}
+
+.rmph-header .logo-cell {
+  width: 72px;
+  text-align: center;
+  padding: 3px;
+}
+
+.rmph-header .logo-cell img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.rmph-header .title-cell {
+  padding: 0;
+}
+
+.title-top {
+  font-size: 8.5pt;
+  padding: 2px 6px 0;
+  text-align: left;
+}
+
+.title-main {
+  font-size: 12.5pt;
+  font-weight: 700;
+  text-align: center;
+  padding: 4px 8px 6px;
+}
+
+.title-docno {
+  border-top: 1.2px solid #000;
+  padding: 2px 6px;
+  font-size: 9.5pt;
+}
+
+.rev-cell {
+  width: 62px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 10pt;
+}
+
+.philhealth-cell {
+  width: 82px;
+  text-align: center;
+  padding: 3px;
+}
+
+.philhealth-cell img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.philhealth-badge {
+  font-size: 6.8pt;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-top: 2px;
+}
+
+/* Patient Info Box */
+.patient-box {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 9px;
+}
+
+.patient-box td {
+  border: 1.2px solid #000;
+  padding: 3px 6px;
+  vertical-align: top;
+}
+
+.pbox-label {
+  font-size: 8.5pt;
+  font-weight: 400;
+}
+
+.pbox-name-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  gap: 8px;
+  text-align: center;
+  margin-top: 2px;
+  align-items: end;
+}
+
+.pbox-name-grid > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.pbox-val {
+  font-weight: 700;
+  font-size: 10.5pt;
+  min-height: 18px;
+  line-height: 18px;
+  text-transform: uppercase;
+}
+
+.pbox-sub {
+  font-size: 8pt;
+  line-height: 1.2;
+}
+
+.pbox-center-val {
+  text-align: center;
+  font-weight: 700;
+  font-size: 10.5pt;
+  padding-top: 3px;
+  text-transform: uppercase;
+  min-height: 20px;
+  line-height: 18px;
+}
+
+/* Form Body Elements */
+.inline-fill {
+  display: inline-block;
+  border-bottom: 1px solid #000;
+  min-width: 155px;
+  min-height: 1.25em;
+  line-height: 1.25;
+  text-align: center;
+  font-weight: 700;
+  padding: 0 5px;
+  text-transform: uppercase;
+  vertical-align: baseline;
+}
+
+.inline-fill:empty::before {
+  content: "\00a0";
+}
+
+.inline-fill.short {
+  min-width: 46px;
+}
+
+.inline-fill.med {
+  min-width: 88px;
+}
+
+.inline-fill.wide {
+  min-width: 195px;
+}
+
+.inline-fill.blank-name {
+  min-width: 165px;
+}
+
+.inline-fill.blank-addr {
+  min-width: 170px;
+}
+
+.nowrap-punct {
+  white-space: nowrap;
+}
+
+.date-phrase-nowrap {
+  white-space: nowrap;
+}
+
+.labeled-blank {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: baseline;
+  margin: 0;
+}
+
+.labeled-blank .sub-caption {
+  font-size: 7.5pt;
+  font-style: italic;
+  line-height: 1.15;
+  margin-top: 2px;
+}
+
+.consent-p {
+  margin: 0 0 8px;
+  text-align: justify;
+}
+
+.sig-grid-f04 {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+}
+
+.sig-grid-f04 td {
+  width: 50%;
+  border: 1.2px solid #000;
+  text-align: center;
+  padding: 4px 8px;
+}
+
+.sig-space {
+  height: 44px;
+  vertical-align: bottom !important;
+  font-weight: 700;
+  position: relative;
+}
+
+.sig-check-left {
+  position: absolute;
+  left: 6px;
+  bottom: 4px;
+  font-weight: 700;
+}
+
+.sig-caption {
+  font-size: 8.5pt;
+}
+
+.witness-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 60px;
+  margin-top: 26px;
+  padding: 0 18px;
+}
+
+.witness-col {
+  flex: 1;
+  text-align: center;
+}
+
+.witness-line {
+  border-bottom: 1px solid #000;
+  min-height: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.witness-label {
+  font-size: 8.5pt;
+  margin-top: 2px;
+}
+
+/* Bilingual Lists (F05 & F06) */
+.section-heading {
+  text-align: center;
+  font-weight: 700;
+  font-size: 11pt;
+  margin: 4px 0 6px;
+}
+
+.rights-list {
+  font-size: 8.15pt;
+  line-height: 1.22;
+}
+
+.rights-item {
+  margin-bottom: 4px;
+}
+
+.rights-item .eng {
+  font-weight: 700;
+}
+
+.rights-item .hil {
+  font-style: italic;
+  display: block;
+}
+
+.closing-note {
+  font-size: 8.5pt;
+  font-weight: 700;
+  margin: 6px 0 18px;
+}
+
+.check-sig-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 60px;
+  margin-top: 20px;
+  padding: 0 18px;
+}
+
+.check-sig-col {
+  flex: 1;
+  text-align: center;
+  position: relative;
+}
+
+.check-sig-col .check-mark {
+  position: absolute;
+  left: -14px;
+  top: -2px;
+  font-weight: 700;
+}
+
+/* F07 & F11 */
+.hil-body {
+  font-size: 10pt;
+  line-height: 1.7;
+  margin-top: 10px;
+  text-align: justify;
+}
+
+.hil-body p {
+  margin: 0 0 11px;
+  text-indent: 0;
+}
+
+.hil-sign-lead {
+  margin-top: 32px;
+  margin-bottom: 0;
+}
+
+.thumbmark-block {
+  width: 265px;
+  margin: 22px 12px 0 auto;
+  text-align: center;
+  position: relative;
+}
+
+.thumbmark-block .check-mark {
+  position: absolute;
+  left: -14px;
+  top: -3px;
+  font-weight: 700;
+}
+
+.thumbmark-line {
+  border-bottom: 1px solid #000;
+  height: 20px;
+}
+
+.thumbmark-caption {
+  font-size: 8.5pt;
+  margin-top: 3px;
+}
+
+/* F02 Patient's Hospital Card (11.1 cm x 7.35 cm with 3.5 mm safe print margin inside 82 mm x 120 mm pre-cut sheet) */
+.card-sheet {
+  width: 119mm;
+  min-height: 81mm;
+  height: 81mm;
+  padding: 3.5mm;
+}
+
+@media screen {
+  .card-sheet {
+    min-height: 81mm;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.hospital-card-box {
+  width: 100%;
+  height: 100%;
+  border: 1.4px solid #000;
+  padding: 2mm 2.5mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.hospital-card-box .rmph-header {
+  margin-bottom: 1.5mm !important;
+}
+
+.hospital-card-box .rmph-header td {
+  padding: 2px 5px !important;
+}
+
+.hospital-card-box .logo-cell {
+  width: 13.5mm !important;
+  padding: 2px !important;
+}
+
+.hospital-card-box .logo-cell img {
+  width: 11mm !important;
+  height: 11mm !important;
+}
+
+.hospital-card-box .title-top {
+  font-size: 7pt !important;
+  padding: 1.5px 4px 0 !important;
+  line-height: 1.12;
+}
+
+.hospital-card-box .title-main {
+  font-size: 9.8pt !important;
+  padding: 2px 4px 2.5px !important;
+  line-height: 1.12;
+}
+
+.hospital-card-box .title-docno {
+  font-size: 7.8pt !important;
+  padding: 1.5px 4px !important;
+  line-height: 1.12;
+}
+
+.hospital-card-box .rev-cell {
+  width: 13mm !important;
+  font-size: 7.2pt !important;
+  padding: 2px 2px !important;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.hospital-card-box .philhealth-cell {
+  width: 16mm !important;
+  padding: 2px !important;
+}
+
+.hospital-card-box .philhealth-cell img {
+  width: 9.5mm !important;
+  height: 9.5mm !important;
+}
+
+.hospital-card-box .philhealth-badge {
+  font-size: 5.4pt !important;
+  line-height: 1.08;
+  margin-top: 1.5px;
+}
+
+.card-fields {
+  margin-top: 1mm;
+  font-size: 9pt;
+  line-height: 1.18;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  margin-bottom: 0.8mm;
+}
+
+.card-lbl {
+  white-space: nowrap;
+  min-width: 26mm;
+}
+
+.card-val-line {
+  flex: 1;
+  border-bottom: 1px solid #000;
+  text-align: center;
+  font-weight: 700;
+  font-size: 9pt;
+  min-height: 4mm;
+  line-height: 1.18;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-check-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 7.3pt;
+  white-space: nowrap;
+  margin: 1mm 0;
+}
+
+.cb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.cb-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #000;
+  font-size: 8.5pt;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.card-clerk {
+  width: 66%;
+  margin: 1.5mm auto 0.5mm;
+  text-align: center;
+}
+
+.hospital-card-box .witness-line {
+  min-height: 4.2mm;
+  border-bottom: 1px solid #000;
+  font-size: 9pt;
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+.hospital-card-box .witness-label {
+  font-size: 7.2pt;
+  line-height: 1.12;
+}
+
+/* RMH-ADS-F01 Patient Information Sheet */
+.f01-sheet:not(.hidden-tab) {
+  display: flex;
+  flex-direction: column;
+  height: 11in;
+}
+
+.f01-sheet .rmph-header {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.f01-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-top: -1.2px;
+  flex-shrink: 0;
+}
+
+.f01-table td {
+  border: 1.2px solid #000;
+  padding: 5px 7px;
+  vertical-align: top;
+  word-wrap: break-word;
+}
+
+.f01-banner-cell {
+  background: #000000;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 9.5pt;
+  text-align: center;
+  vertical-align: middle !important;
+  letter-spacing: 0.02em;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.f01-top-id-cell {
+  vertical-align: middle !important;
+  padding: 4px 6px !important;
+}
+
+.f01-lbl {
+  font-size: 8.2pt;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.f01-val {
+  font-size: 9.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.f01-name-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 8px;
+  text-align: center;
+  margin-top: 2px;
+  align-items: end;
+}
+
+.f01-addr-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr 0.9fr;
+  gap: 8px;
+  text-align: center;
+  margin-top: 2px;
+  align-items: end;
+}
+
+.f01-grid-val {
+  font-size: 9.5pt;
+  font-weight: 700;
+  min-height: 18px;
+  line-height: 18px;
+  text-transform: uppercase;
+}
+
+.f01-grid-sub {
+  font-size: 7.8pt;
+  font-style: italic;
+  line-height: 1.15;
+}
+
+.f01-cell-val {
+  font-size: 9pt;
+  font-weight: 700;
+  min-height: 18px;
+  line-height: 1.25;
+  margin-top: 3px;
+  text-transform: uppercase;
+}
+
+.f01-insurance-cell {
+  padding: 6px 7px !important;
+  vertical-align: middle !important;
+}
+
+.f01-ins-opt {
+  display: inline-block;
+  margin-left: 56px;
+  font-size: 9pt;
+}
+
+.f01-informant-cell {
+  padding: 5px 7px 6px !important;
+}
+
+.f01-informant-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.f01-inf-col {
+  flex: 1;
+  text-align: center;
+}
+
+.f01-inf-line {
+  border-bottom: 1px solid #000;
+  min-height: 20px;
+  font-size: 8.8pt;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Verified and Updated by row under RMH-ADS-F01 */
+.f01-verified-cell {
+  padding: 5px 7px 6px !important;
+}
+
+.f01-verified-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  margin-top: 2px;
+}
+
+.f01-ver-col {
+  text-align: center;
+}
+
+.f01-ver-clerk {
+  flex: 1.45;
+}
+
+.f01-ver-datetime {
+  flex: 1;
+}
+
+.f01-ver-role {
+  font-size: 8.2pt;
+  text-align: left;
+  line-height: 1.15;
+  margin-bottom: 1px;
+}
+
+/* FOR ADMISSION section under RMH-ADS-F01 */
+.f01-admission-box {
+  flex: 1;
+  margin-top: 10px;
+  border: 1.2px solid #000;
+  padding: 10px 12px 8px;
+  font-size: 9.5pt;
+  line-height: 1.32;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.f01-adm-title {
+  font-size: 9.5pt;
+  font-weight: 700;
+  text-decoration: underline;
+  margin-bottom: 4px;
+}
+
+.f01-adm-row {
+  margin-bottom: 0;
+}
+
+.f01-adm-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.f01-adm-field {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.f01-adm-lbl {
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.f01-adm-line {
+  flex: 1;
+  border-bottom: 1px solid #000;
+  min-height: 18px;
+  padding: 0 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.f01-adm-diag-block {
+  margin-bottom: 0;
+}
+
+.f01-adm-blank-line {
+  border-bottom: 1px solid #000;
+  min-height: 22px;
+  padding: 3px 4px 0;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.f01-adm-nurse-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.f01-adm-nurse-col {
+  width: 42%;
+}
+
+.f01-adm-nurse-lbl {
+  font-size: 9.2pt;
+  margin-bottom: 10px;
+}
+
+.f01-adm-nurse-line {
+  border-bottom: 1px solid #000;
+  min-height: 16px;
+  text-align: center;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.f01-adm-nurse-sub {
+  text-align: center;
+  font-size: 8pt;
+  font-style: italic;
+  margin-top: 2px;
+}
+
+/* Information Registration and General Consent (Single 8.5in x 11in Page) */
+.gc-sheet {
+  padding: 0.34in 0.42in;
+  font-size: 9.2pt;
+  line-height: 1.32;
+}
+
+.gc-sheet:not(.hidden-tab) {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 11in;
+}
+
+.gc-top-group {
+  flex-shrink: 0;
+}
+
+.gc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.gc-logo {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.gc-header-text {
+  text-align: center;
+  line-height: 1.18;
+}
+
+.gc-rep,
+.gc-prov {
+  font-size: 8.8pt;
+}
+
+.gc-gov {
+  font-size: 9.8pt;
+  font-weight: 700;
+}
+
+.gc-hosp {
+  font-size: 10.4pt;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.gc-title {
+  text-align: center;
+  font-size: 11pt;
+  font-weight: 700;
+  margin: 4px 0 0;
+}
+
+.gc-intro {
+  text-align: justify;
+  margin: 0;
+  font-size: 9pt;
+  line-height: 1.32;
+}
+
+.gc-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-bottom: 0;
+}
+
+.gc-table td {
+  border: 1.1px solid #000;
+  padding: 4.5px 6px;
+  vertical-align: middle;
+}
+
+.gc-td-lbl {
+  font-size: 8.8pt;
+  line-height: 1.15;
+}
+
+.gc-sub {
+  font-size: 7.4pt;
+  font-style: italic;
+}
+
+.gc-td-val {
+  font-size: 9.4pt;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.gc-td-name {
+  padding: 4px 8px !important;
+}
+
+.gc-name-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 8px;
+  text-align: center;
+  align-items: end;
+}
+
+.gc-name-val {
+  font-size: 9.5pt;
+  font-weight: 700;
+  min-height: 17px;
+  line-height: 17px;
+  text-transform: uppercase;
+}
+
+.gc-name-sub {
+  font-size: 7.5pt;
+  font-style: italic;
+  line-height: 1.15;
+}
+
+.gc-ack-section {
+  flex-shrink: 0;
+}
+
+.gc-ack-heading {
+  font-size: 9.5pt;
+  font-weight: 700;
+  margin: 0 0 3px;
+}
+
+.gc-sub-heading {
+  font-size: 9.2pt;
+  font-weight: 700;
+  font-style: italic;
+  margin-bottom: 5px;
+}
+
+.gc-list {
+  margin: 0;
+  padding-left: 24px;
+  text-align: justify;
+  font-size: 9pt;
+  line-height: 1.32;
+}
+
+.gc-list li {
+  margin-bottom: 4.5px;
+}
+
+.gc-list li:last-child {
+  margin-bottom: 0;
+}
+
+.gc-link {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+.gc-closing {
+  margin: 0;
+  text-align: justify;
+  font-size: 9pt;
+  line-height: 1.32;
+}
+
+.gc-sig-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gc-sig-row1 {
+  display: grid;
+  grid-template-columns: 2.1fr 0.8fr 0.8fr;
+  gap: 18px;
+  margin-bottom: 0;
+}
+
+.gc-sig-row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 0;
+}
+
+.gc-sig-col {
+  text-align: center;
+}
+
+.gc-sig-line {
+  border-bottom: 1px solid #000;
+  min-height: 22px;
+  font-size: 9pt;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.gc-sig-lbl {
+  font-size: 8.2pt;
+  line-height: 1.18;
+  margin-top: 3px;
+}
+
+.gc-sig-hint {
+  font-size: 7.6pt;
+  font-style: italic;
+  line-height: 1.15;
+}
+
+.gc-staff-box {
+  border: 1.2px solid #000;
+  padding: 8px 12px 10px;
+}
+
+.gc-staff-box-title {
+  text-align: center;
+  font-size: 9.2pt;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.gc-staff-box-text {
+  margin: 0 0 22px;
+  font-size: 8.9pt;
+  line-height: 1.28;
+}
+
+.gc-staff-sig-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 0.9fr 0.7fr 0.7fr;
+  gap: 14px;
+}
+
+/* Print Rules (8.5in x 11in US Letter, with F02 override for 82mm x 120mm card) */
+@page {
+  size: 8.5in 11in portrait;
+  margin: 0.35in 0.42in;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff;
+    margin: 0;
+    padding: 0;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .workspace,
+  .preview-area,
+  .preview-scroll,
+  .forms-container {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .form-sheet {
+    border: none;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: auto;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .form-sheet:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  html:has(body.f02-active:not(.print-packet)),
+  body.f02-active:not(.print-packet),
+  body.f02-active:not(.print-packet) #app,
+  body.f02-active:not(.print-packet) .workspace,
+  body.f02-active:not(.print-packet) .preview-area,
+  body.f02-active:not(.print-packet) .preview-scroll,
+  body.f02-active:not(.print-packet) .forms-container {
+    width: 81mm !important;
+    height: 118mm !important;
+    max-height: 118mm !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .form-sheet.card-sheet {
+    position: relative !important;
+    width: 81mm !important;
+    height: 118mm !important;
+    max-height: 118mm !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    page-break-before: avoid !important;
+    break-before: avoid !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  .form-sheet.card-sheet .hospital-card-box {
+    position: absolute;
+    top: 3.5mm;
+    left: 77mm;
+    width: 111mm;
+    height: 73.5mm;
+    transform-origin: top left;
+    transform: rotate(90deg);
+  }
+
+  body.print-packet .form-sheet.admission-form {
+    display: block !important;
+  }
+
+  body.print-packet .form-sheet.admission-form.f01-sheet {
+    display: flex !important;
+    flex-direction: column;
+    height: 10.2in !important;
+    min-height: 10.2in !important;
+  }
+
+  body.print-single .form-sheet.f01-sheet:not(.hidden-tab) {
+    display: flex !important;
+    flex-direction: column;
+    height: 10.2in !important;
+    min-height: 10.2in !important;
+  }
+
+  body.print-packet .form-sheet.admission-form.gc-sheet {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 10.2in !important;
+    min-height: 10.2in !important;
+  }
+
+  body.print-single .form-sheet.gc-sheet:not(.hidden-tab) {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 10.2in !important;
+    min-height: 10.2in !important;
+  }
+
+  body.print-packet .form-sheet[data-form="F02"] {
+    display: none !important;
+  }
+
+  body.print-single .form-sheet.hidden-tab {
+    display: none !important;
+  }
+}
