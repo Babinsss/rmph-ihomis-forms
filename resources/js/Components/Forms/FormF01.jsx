@@ -217,7 +217,7 @@ export default function FormF01({ patient, desk, f01Manual, visible }) {
                             </div>
                             <div className="f01-verified-row">
                                 <div className="f01-ver-col f01-ver-clerk">
-                                    <div className="f01-ver-role">Admitting Clerk</div>
+                                    <div className="f01-ver-role" aria-hidden="true" />
                                     <div className="f01-inf-line">{desk.admittingStaff}</div>
                                     <div className="f01-grid-sub">Signature over Printed Name</div>
                                 </div>

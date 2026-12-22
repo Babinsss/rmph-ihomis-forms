@@ -2,22 +2,21 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class FormsApiTest extends TestCase
 {
-    public function test_index_and_health(): void
+    use RefreshDatabase;
+
+    public function test_guest_is_redirected_to_login_and_health_is_public(): void
     {
         config(['ihomis.db_mode' => 'demo']);
 
-        $res = $this->get('/');
-        $res->assertStatus(200);
-        $res->assertInertia(fn (Assert $page) => $page
-            ->component('Home')
-            ->has('demoPatients', 3)
-            ->where('initialHealth.status', 'ok')
-        );
+        $this->get('/')->assertRedirect('/login');
+        $this->getJson('/api/patients/131506')->assertStatus(401);
 
         $health = $this->getJson('/api/health');
         $health->assertStatus(200)
@@ -25,18 +24,32 @@ class FormsApiTest extends TestCase
             ->assertJsonPath('db_mode', 'demo');
     }
 
-    public function test_lookup_and_export_endpoints(): void
+    public function test_authenticated_index_lookup_and_export_endpoints(): void
     {
         config(['ihomis.db_mode' => 'demo']);
+        $user = User::factory()->create([
+            'username' => 'malejaga',
+            'name' => 'MARY ROSE A. ALEJAGA',
+        ]);
 
-        $res = $this->getJson('/api/patients/131506');
-        $res->assertStatus(200)
+        $res = $this->actingAs($user)->get('/');
+        $res->assertStatus(200);
+        $res->assertInertia(fn (Assert $page) => $page
+            ->component('Home')
+            ->has('demoPatients', 3)
+            ->where('initialHealth.status', 'ok')
+            ->where('auth.user.username', 'malejaga')
+            ->where('auth.user.name', 'MARY ROSE A. ALEJAGA')
+        );
+
+        $lookup = $this->actingAs($user)->getJson('/api/patients/131506');
+        $lookup->assertStatus(200)
             ->assertJsonPath('last_name', 'JOSEPH');
 
-        $notFound = $this->getJson('/api/patients/000000000000000');
+        $notFound = $this->actingAs($user)->getJson('/api/patients/000000000000000');
         $notFound->assertStatus(404);
 
-        $export = $this->postJson('/api/export/xlsx', [
+        $export = $this->actingAs($user)->postJson('/api/export/xlsx', [
             'hospital_number' => '000000000131506',
             'last_name' => 'JOSEPH',
             'first_name' => 'JEE ANTONETTE',
@@ -46,7 +59,7 @@ class FormsApiTest extends TestCase
             'civil_status' => 'CHILD',
             'ward_room' => 'PW',
             'birth_date' => '2015-05-10',
-            'admitting_staff' => 'MARY ROSE A. ALEJAGA',
+            'admitting_staff' => 'SPOOFED NAME',
             'admission_date' => '2026-12-02',
         ]);
 

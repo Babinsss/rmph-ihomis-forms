@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Head } from '@inertiajs/react';
+import { Head, usePage } from '@inertiajs/react';
+import AppTopbar from '../Components/AppTopbar';
 import BilingualRightsForm from '../Components/Forms/BilingualRightsForm';
 import FormF01 from '../Components/Forms/FormF01';
 import FormF02 from '../Components/Forms/FormF02';
@@ -12,6 +13,7 @@ import {
     CheckCircleIcon,
     ClearIcon,
     FileSpreadsheetIcon,
+    LockIcon,
     PrinterIcon,
     SearchIcon,
     UserCheckIcon,
@@ -92,14 +94,9 @@ const EMPTY_F01_MANUAL = {
     forAdmissionErNurse: '',
 };
 
-const ADMITTING_STAFF_OPTIONS = [
-    { value: 'MARY ROSE A. ALEJAGA', label: 'MARY ROSE A. ALEJAGA' },
-    { value: 'ROGIE R. BABELA', label: 'ROGIE R. BABELA' },
-    { value: 'LIGAYA G. ALBALADEJO', label: 'LIGAYA G. ALBALADEJO' },
-    { value: 'DIOSA V. ALEJANDRO', label: 'DIOSA V. ALEJANDRO' },
-    { value: 'PRENCEES L. DALIVA', label: 'PRENCEES L. DALIVA' },
-    { value: 'JULIO A. MEDINA JR.', label: 'JULIO A. MEDINA JR. (REG)' },
-];
+function getCsrfToken() {
+    return document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+}
 
 function mapPatientRecord(p) {
     if (!p) {
@@ -142,6 +139,10 @@ export default function Home({
     initialHealth,
     demoPatients = [],
 }) {
+    const { auth } = usePage().props;
+    const currentUser = auth?.user || { name: '', username: '' };
+    const lockedStaffName = (currentUser.name || '').trim().toUpperCase();
+
     const [activeTab, setActiveTab] = useState('ALL');
     const [searchQuery, setSearchQuery] = useState('');
     const [feedback, setFeedback] = useState({ message: '', isError: false, visible: false });
@@ -157,9 +158,7 @@ export default function Home({
     );
 
     const [patient, setPatient] = useState(() => mapPatientRecord(demoPatients[0] || null));
-    const [isCustomStaff, setIsCustomStaff] = useState(false);
     const [desk, setDesk] = useState(() => ({
-        admittingStaff: ADMITTING_STAFF_OPTIONS[0].value,
         admissionDate: new Date().toISOString().slice(0, 10),
         hospitalAddress: defaultAddress,
         stretcherLocation: defaultStretcher,
@@ -210,12 +209,12 @@ export default function Home({
 
     const boundDesk = useMemo(
         () => ({
-            admittingStaff: desk.admittingStaff.trim().toUpperCase(),
+            admittingStaff: lockedStaffName,
             hospitalAddress: desk.hospitalAddress.trim().toUpperCase(),
             stretcherLocation: desk.stretcherLocation.trim().toUpperCase(),
             guardian: desk.guardian.trim(),
         }),
-        [desk],
+        [desk, lockedStaffName],
     );
 
     const boundF01Manual = useMemo(
@@ -283,13 +282,33 @@ export default function Home({
         setFeedback({ message: '', isError: false, visible: false });
     };
 
+    const recordPrintAudit = (mode) => {
+        fetch('/api/audit/print', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+                'X-CSRF-TOKEN': getCsrfToken(),
+            },
+            body: JSON.stringify({
+                mode,
+                form_tab: activeTab,
+                hospital_number: boundPatient.hospitalNumber || null,
+                patient_name: boundPatient.inlineName || null,
+            }),
+        }).catch(() => {});
+    };
+
     const handlePrintPacket = () => {
+        recordPrintAudit('packet');
         document.body.classList.remove('print-single');
         document.body.classList.add('print-packet');
         window.print();
     };
 
     const handlePrintVisible = () => {
+        recordPrintAudit('single');
         document.body.classList.remove('print-packet');
         document.body.classList.add('print-single');
         window.print();
@@ -343,7 +362,7 @@ export default function Home({
             for_admission_rod: f01Manual.forAdmissionRod.trim(),
             for_admission_consultant: f01Manual.forAdmissionConsultant.trim(),
             for_admission_er_nurse: f01Manual.forAdmissionErNurse.trim(),
-            admitting_staff: desk.admittingStaff.trim(),
+            admitting_staff: lockedStaffName,
             admission_date: desk.admissionDate,
             stretcher_location: desk.stretcherLocation.trim(),
             hospital_address: desk.hospitalAddress.trim(),
@@ -354,7 +373,12 @@ export default function Home({
         try {
             const res = await fetch('/api/export/xlsx', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                    'X-CSRF-TOKEN': getCsrfToken(),
+                },
                 body: JSON.stringify(payload),
             });
             if (!res.ok) {
@@ -395,32 +419,19 @@ export default function Home({
         <>
             <Head title="Admitting Forms Console" />
 
-            <header className="topbar no-print">
-                <div className="topbar-inner">
-                    <div className="topbar-brand">
-                        <div className="topbar-seal-wrap">
-                            <img src="/assets/logo_rmph.jpg" alt="RMPH Official Seal" />
-                        </div>
-                        <div>
-                            <h1>Roxas Memorial Provincial Hospital</h1>
-                            <p>
-                                Admitting Forms System · Read-Only iHOMIS Auto-Fill (RMH-ADS-F01,
-                                F02, F04–F07, F11)
-                            </p>
-                        </div>
+            <AppTopbar
+                active="console"
+                rightSlot={
+                    <div
+                        id="db-status-pill"
+                        className={`status-pill ${health.status === 'ok' ? 'ok' : 'degraded'}`}
+                        title={health.message}
+                    >
+                        <span className="status-dot" aria-hidden="true" />
+                        <span>{healthPillText}</span>
                     </div>
-                    <div className="topbar-meta">
-                        <div
-                            id="db-status-pill"
-                            className={`status-pill ${health.status === 'ok' ? 'ok' : 'degraded'}`}
-                            title={health.message}
-                        >
-                            <span className="status-dot" aria-hidden="true" />
-                            <span>{healthPillText}</span>
-                        </div>
-                    </div>
-                </div>
-            </header>
+                }
+            />
 
             <main className="workspace">
                 <aside className="sidebar no-print" aria-label="Patient lookup and admitting controls">
@@ -602,75 +613,18 @@ export default function Home({
                             </div>
                             <div className="field-grid">
                                 <div className="field-full">
-                                    <div
-                                        style={{
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            justifyContent: 'space-between',
-                                        }}
-                                    >
-                                        <label htmlFor="field-staff">
-                                            Admitting Staff / Witness
-                                        </label>
-                                        {isCustomStaff && (
-                                            <button
-                                                type="button"
-                                                className="text-link-btn"
-                                                onClick={() => {
-                                                    setIsCustomStaff(false);
-                                                    setDesk((prev) => ({
-                                                        ...prev,
-                                                        admittingStaff:
-                                                            ADMITTING_STAFF_OPTIONS[0].value,
-                                                    }));
-                                                }}
-                                            >
-                                                Use list
-                                            </button>
-                                        )}
+                                    <label>Admitting Staff / Witness</label>
+                                    <div className="locked-staff-box" title="Locked to the currently signed-in account">
+                                        <span className="locked-staff-icon">
+                                            <LockIcon size={14} />
+                                        </span>
+                                        <div className="locked-staff-text">
+                                            <strong>{lockedStaffName || '—'}</strong>
+                                            <span>
+                                                @{currentUser.username} · Locked to your login
+                                            </span>
+                                        </div>
                                     </div>
-                                    {isCustomStaff ? (
-                                        <input
-                                            id="field-staff"
-                                            type="text"
-                                            placeholder="Enter staff / witness full name"
-                                            value={desk.admittingStaff}
-                                            onChange={(e) =>
-                                                setDesk((prev) => ({
-                                                    ...prev,
-                                                    admittingStaff: e.target.value,
-                                                }))
-                                            }
-                                        />
-                                    ) : (
-                                        <select
-                                            id="field-staff"
-                                            value={desk.admittingStaff}
-                                            onChange={(e) => {
-                                                if (e.target.value === '__CUSTOM__') {
-                                                    setIsCustomStaff(true);
-                                                    setDesk((prev) => ({
-                                                        ...prev,
-                                                        admittingStaff: '',
-                                                    }));
-                                                } else {
-                                                    setDesk((prev) => ({
-                                                        ...prev,
-                                                        admittingStaff: e.target.value,
-                                                    }));
-                                                }
-                                            }}
-                                        >
-                                            {ADMITTING_STAFF_OPTIONS.map((staff) => (
-                                                <option key={staff.value} value={staff.value}>
-                                                    {staff.label}
-                                                </option>
-                                            ))}
-                                            <option value="__CUSTOM__">
-                                                Other (Type manually)...
-                                            </option>
-                                        </select>
-                                    )}
                                 </div>
                                 <div>
                                     <label htmlFor="field-date">Admission Date</label>

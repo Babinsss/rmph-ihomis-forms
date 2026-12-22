@@ -108,7 +108,7 @@ class ExcelExporterTest extends TestCase
             $this->assertSame('Address', $wsF01->getCell('F19')->getValue());
             $this->assertSame('Signature', $wsF01->getCell('H19')->getValue());
             $this->assertSame('Patient Information Verified and Updated (if necessary) by:', $wsF01->getCell('A20')->getValue());
-            $this->assertSame('Admitting Clerk', $wsF01->getCell('A21')->getValue());
+            $this->assertEmpty($wsF01->getCell('A21')->getValue());
             $this->assertSame('=INPUT!B11', $wsF01->getCell('A22')->getValue());
             $this->assertEmpty($wsF01->getCell('G22')->getValue());
             $this->assertSame('Signature over Printed Name', $wsF01->getCell('A23')->getValue());

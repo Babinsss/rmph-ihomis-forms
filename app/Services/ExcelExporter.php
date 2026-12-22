@@ -496,7 +496,7 @@ class ExcelExporter
 
         $ws->getRowDimension(21)->setRowHeight(14);
         $ws->mergeCells('A21:E21');
-        $ws->setCellValue('A21', 'Admitting Clerk');
+        $ws->setCellValue('A21', '');
         $ws->getStyle('A21')->applyFromArray([
             'font' => $this->fontSmall(),
             'alignment' => ['horizontal' => Alignment::HORIZONTAL_LEFT, 'vertical' => Alignment::VERTICAL_BOTTOM],

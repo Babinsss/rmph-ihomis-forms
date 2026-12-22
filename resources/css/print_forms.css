@@ -695,9 +695,7 @@
 }
 
 .f01-ver-role {
-  font-size: 8.2pt;
-  text-align: left;
-  line-height: 1.15;
+  min-height: 12px;
   margin-bottom: 1px;
 }
 
